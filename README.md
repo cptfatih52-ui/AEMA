@@ -1,4 +1,4 @@
-# AEMA
+# A Wars of Terror (AEMA)
 Steam oyun projesi: C++ ile yazılmış, ormanda geçen bir korku oyunu.
 
 **Hedef:** Karanlık ormanda 5 notu topla, fenerin pilini idareli kullan, seni avlayan *Gölge*'den kaç ve çıkışa (`E`) ulaş.
@@ -21,3 +21,5 @@ cmake -S . -B build -DAEMA_STEAM=ON -DSTEAMWORKS_SDK=/yol/steamworks_sdk
 - `src/game.*` – grafikten bağımsız oyun çekirdeği
 - `src/main.cpp` – terminal ön yüzü (sonra SDL/OpenGL/Vulkan ile değişecek)
 - `tests/` – çekirdek testleri
+
+Tasarım kararları: [docs/TASARIM.md](docs/TASARIM.md)
