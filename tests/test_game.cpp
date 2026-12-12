@@ -4,7 +4,7 @@
 using namespace aema;
 #define CHECK(c) do { if (!(c)) { std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); std::exit(1);} } while (0)
 
-int main() {
+void test_game() {
     Game g(42);
     CHECK(g.notes().size() == Game::NOTES_NEEDED);
     CHECK(g.walkable(g.player) && g.walkable(g.exitPos));
@@ -19,5 +19,5 @@ int main() {
     // Gölge yakalarsa ölürsün.
     Game k(3); k.shadow = {k.player.x + 1, k.player.y}; k.step(Dir::None, false);
     CHECK(k.state == State::Dead);
-    std::puts("OK");
+    std::puts("game OK");
 }
