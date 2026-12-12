@@ -31,3 +31,19 @@ Oyun adı: **A Wars of Terror** (repo kodu: AEMA)
 3. Steam lobi + P2P ağ
 4. Takımlar, kurtarma, sis daralması
 5. Hava/gece-gündüz, özelleştirme, istatistikler, yerelleştirme
+
+## Uygulanan değerler (kodda `Config` ve `weaponDef`, değiştirilebilir)
+**Stamina:** 100 puan. Koşarken saniyede 20 harcanır (dolu çantada %50'ye kadar daha hızlı). Koşuyu bıraktıktan 1 sn sonra saniyede 15 yenilenir. Sıfıra inince oyuncu bitkin düşer ve stamina 25'e çıkana kadar koşamaz. Yürüme 3,5 m/s, koşma 6 m/s.
+
+**Envanter:** Yuva yok, 30 kg taşıma kapasitesi var. Çanta %70 doluluğu aşınca yavaşlama başlar ve tam doluyken hız %30 düşer. Sığmayan eşya hiç eklenmez. Elindeki son silahı bırakırsan yumruğa döner.
+
+| Eşya | Ağırlık |
+|---|---|
+| Balta | 2,5 kg |
+| Tabanca | 1,2 kg |
+| Tüfek | 4,0 kg |
+| Tıbbi malzeme | 0,5 kg |
+| Cephane kutusu (şarjörü doldurur) | 0,3 kg |
+| Pil | 0,1 kg |
+
+Not: bu değerler benim başlangıç önerimdir, senin kararın değildir.
