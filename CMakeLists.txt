@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.16)
+project(AEMA LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Steamworks SDK'yi indirdikten sonra: cmake -DAEMA_STEAM=ON -DSTEAMWORKS_SDK=/yol/steamworks_sdk ..
+option(AEMA_STEAM "Steamworks entegrasyonunu aç" OFF)
+set(STEAMWORKS_SDK "" CACHE PATH "Steamworks SDK kök dizini")
+
+add_library(aema_core src/game.cpp src/steam.cpp)
+target_include_directories(aema_core PUBLIC src)
+if(MSVC)
+  target_compile_options(aema_core PRIVATE /W4)
+else()
+  target_compile_options(aema_core PRIVATE -Wall -Wextra)
+endif()
+
+if(AEMA_STEAM)
+  if(NOT STEAMWORKS_SDK)
+    message(FATAL_ERROR "AEMA_STEAM=ON için -DSTEAMWORKS_SDK=<yol> gerekli")
+  endif()
+  target_compile_definitions(aema_core PUBLIC AEMA_STEAM=1)
+  target_include_directories(aema_core PUBLIC ${STEAMWORKS_SDK}/public)
+  if(WIN32)
+    target_link_libraries(aema_core PUBLIC ${STEAMWORKS_SDK}/redistributable_bin/win64/steam_api64.lib)
+  elseif(APPLE)
+    target_link_libraries(aema_core PUBLIC ${STEAMWORKS_SDK}/redistributable_bin/osx/libsteam_api.dylib)
+  else()
+    target_link_libraries(aema_core PUBLIC ${STEAMWORKS_SDK}/redistributable_bin/linux64/libsteam_api.so)
+  endif()
+endif()
+
+add_executable(aema src/main.cpp)
+target_link_libraries(aema PRIVATE aema_core)
+
+enable_testing()
+add_executable(aema_tests tests/test_game.cpp)
+target_link_libraries(aema_tests PRIVATE aema_core)
+add_test(NAME core COMMAND aema_tests)
